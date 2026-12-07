@@ -7,8 +7,6 @@ departments. Citizens report public infrastructure problems with photos and loca
 each other's reports, and follow an audited status trail until the work is done. Administrators
 verify and route complaints; department staff update progress and upload resolution evidence.
 
-> This is an academic demonstration project. It is not affiliated with any municipal body, and the
-> seeded reports shipped in `supabase/seed.sql` are labelled **Demo data** everywhere in the UI.
 
 ---
 
