@@ -1,0 +1,523 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   CivicPulse design tokens
+   Every Tailwind colour above points at one of these RGB channel variables.
+   Light theme lives on :root, dark theme overrides the same names on .dark,
+   so no component needs a `dark:` duplicate.
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --shadow-rgb: 9 25 43;
+
+    --c-card: 255 255 255;
+    --c-surface: 244 247 251;
+    --c-heading: 11 27 43;
+
+    --c-ink: 23 32 51;
+    --c-ink-soft: 62 77 96;
+    --c-ink-muted: 104 119 138;
+
+    --c-navy-50: 238 244 251;
+    --c-navy-100: 219 231 244;
+    --c-navy-200: 186 207 228;
+    --c-navy-700: 20 48 71;
+    --c-navy-800: 15 37 57;
+    --c-navy-900: 11 27 43;
+    --c-navy-950: 7 19 32;
+
+    --c-brand-50: 236 253 247;
+    --c-brand-100: 209 250 236;
+    --c-brand-200: 167 243 217;
+    --c-brand-300: 110 231 196;
+    --c-brand-400: 52 211 171;
+    --c-brand-500: 16 185 140;
+    --c-brand-600: 5 150 105;
+    --c-brand-700: 4 120 87;
+    --c-brand-800: 6 95 70;
+    --c-brand-900: 6 78 59;
+
+    --c-teal-50: 240 253 250;
+    --c-teal-100: 204 251 241;
+    --c-teal-200: 153 246 228;
+    --c-teal-300: 94 234 212;
+    --c-teal-400: 45 212 191;
+    --c-teal-500: 20 184 166;
+    --c-teal-600: 13 148 136;
+    --c-teal-700: 15 118 110;
+    --c-teal-800: 17 94 89;
+
+    --c-emerald-50: 236 253 245;
+    --c-emerald-100: 209 250 229;
+    --c-emerald-200: 167 243 208;
+    --c-emerald-300: 110 231 183;
+    --c-emerald-400: 52 211 153;
+    --c-emerald-500: 16 185 129;
+    --c-emerald-600: 5 150 105;
+    --c-emerald-700: 4 120 87;
+    --c-emerald-800: 6 95 70;
+
+    --c-amber-50: 255 251 235;
+    --c-amber-100: 254 243 199;
+    --c-amber-200: 253 230 138;
+    --c-amber-300: 252 211 77;
+    --c-amber-500: 245 158 11;
+    --c-amber-600: 217 119 6;
+    --c-amber-700: 180 83 9;
+    --c-amber-800: 146 64 14;
+    --c-amber-900: 120 53 15;
+
+    --c-sky-50: 240 249 255;
+    --c-sky-100: 224 242 254;
+    --c-sky-200: 186 230 253;
+    --c-sky-300: 125 211 252;
+    --c-sky-500: 14 165 233;
+    --c-sky-600: 2 132 199;
+    --c-sky-700: 3 105 161;
+
+    --c-violet-50: 245 243 255;
+    --c-violet-100: 237 233 254;
+    --c-violet-200: 221 214 254;
+    --c-violet-300: 196 181 253;
+    --c-violet-500: 139 92 246;
+    --c-violet-600: 124 58 237;
+    --c-violet-700: 109 40 217;
+
+    --c-lime-50: 247 254 231;
+    --c-lime-100: 236 252 203;
+    --c-lime-700: 77 124 15;
+
+    --c-cyan-50: 236 254 255;
+    --c-cyan-100: 207 250 254;
+    --c-cyan-200: 165 243 252;
+    --c-cyan-700: 14 116 144;
+
+    --c-yellow-50: 254 252 232;
+    --c-yellow-100: 254 249 195;
+    --c-yellow-700: 161 98 7;
+
+    --c-red-50: 254 242 242;
+    --c-red-200: 254 202 202;
+    --c-red-300: 252 165 165;
+    --c-red-400: 248 113 113;
+    --c-red-500: 239 68 68;
+    --c-red-600: 220 38 38;
+    --c-red-700: 185 28 28;
+    --c-red-800: 153 27 27;
+
+    --c-slate-50: 248 250 252;
+    --c-slate-100: 241 245 249;
+    --c-slate-200: 226 232 240;
+    --c-slate-300: 203 213 225;
+    --c-slate-400: 148 163 184;
+    --c-slate-500: 100 116 139;
+    --c-slate-600: 71 85 105;
+    --c-slate-700: 51 65 85;
+    --c-slate-800: 30 41 59;
+    --c-slate-900: 15 23 42;
+
+    /* chart tokens (recharts renders raw SVG, so it reads these directly) */
+    --chart-grid: #e9eef6;
+    --chart-tick: #7c8aa0;
+    --chart-bar: #059669;
+    --chart-bar-alt: #14b8a6;
+    --chart-tooltip-bg: #ffffff;
+    --chart-tooltip-border: #e2e8f0;
+    --chart-cursor: rgba(5, 150, 105, 0.07);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --shadow-rgb: 0 0 0;
+
+    --c-card: 16 27 43;
+    --c-surface: 8 15 26;
+    --c-heading: 236 244 252;
+
+    --c-ink: 223 232 243;
+    --c-ink-soft: 175 190 207;
+    --c-ink-muted: 136 154 174;
+
+    --c-navy-50: 19 32 49;
+    --c-navy-100: 25 42 63;
+    --c-navy-200: 34 56 82;
+    --c-navy-700: 28 52 76;
+    --c-navy-800: 15 37 57;
+    --c-navy-900: 11 27 43;
+    --c-navy-950: 5 13 22;
+
+    --c-brand-50: 9 47 38;
+    --c-brand-100: 12 61 49;
+    --c-brand-200: 18 84 66;
+    --c-brand-300: 52 211 171;
+    --c-brand-400: 74 222 183;
+    --c-brand-500: 45 212 160;
+    --c-brand-600: 16 185 140;
+    --c-brand-700: 94 234 197;
+    --c-brand-800: 167 243 217;
+    --c-brand-900: 209 250 236;
+
+    --c-teal-50: 8 47 46;
+    --c-teal-100: 11 62 60;
+    --c-teal-200: 15 82 79;
+    --c-teal-300: 94 234 212;
+    --c-teal-400: 94 234 212;
+    --c-teal-500: 45 212 191;
+    --c-teal-600: 20 184 166;
+    --c-teal-700: 94 234 212;
+    --c-teal-800: 153 246 228;
+
+    --c-emerald-50: 8 46 36;
+    --c-emerald-100: 11 61 47;
+    --c-emerald-200: 16 84 64;
+    --c-emerald-300: 110 231 183;
+    --c-emerald-400: 52 211 153;
+    --c-emerald-500: 52 211 153;
+    --c-emerald-600: 16 185 129;
+    --c-emerald-700: 110 231 183;
+    --c-emerald-800: 167 243 208;
+
+    --c-amber-50: 48 33 9;
+    --c-amber-100: 61 43 11;
+    --c-amber-200: 90 63 14;
+    --c-amber-300: 252 211 77;
+    --c-amber-500: 245 158 11;
+    --c-amber-600: 251 191 36;
+    --c-amber-700: 252 211 77;
+    --c-amber-800: 253 230 138;
+    --c-amber-900: 254 243 199;
+
+    --c-sky-50: 8 33 51;
+    --c-sky-100: 10 43 66;
+    --c-sky-200: 14 60 92;
+    --c-sky-300: 125 211 252;
+    --c-sky-500: 56 189 248;
+    --c-sky-600: 125 211 252;
+    --c-sky-700: 125 211 252;
+
+    --c-violet-50: 30 25 55;
+    --c-violet-100: 39 32 71;
+    --c-violet-200: 52 42 96;
+    --c-violet-300: 196 181 253;
+    --c-violet-500: 167 139 250;
+    --c-violet-600: 196 181 253;
+    --c-violet-700: 221 214 254;
+
+    --c-lime-50: 30 40 10;
+    --c-lime-100: 39 52 13;
+    --c-lime-700: 190 242 100;
+
+    --c-cyan-50: 8 40 46;
+    --c-cyan-100: 10 52 60;
+    --c-cyan-200: 14 74 84;
+    --c-cyan-700: 103 232 249;
+
+    --c-yellow-50: 45 38 8;
+    --c-yellow-100: 58 49 10;
+    --c-yellow-700: 253 224 71;
+
+    --c-red-50: 45 17 20;
+    --c-red-200: 80 30 34;
+    --c-red-300: 120 45 50;
+    --c-red-400: 200 70 75;
+    --c-red-500: 239 68 68;
+    --c-red-600: 248 113 113;
+    --c-red-700: 252 165 165;
+    --c-red-800: 254 202 202;
+
+    --c-slate-50: 20 31 46;
+    --c-slate-100: 25 38 56;
+    --c-slate-200: 34 50 71;
+    --c-slate-300: 45 64 88;
+    --c-slate-400: 100 119 143;
+    --c-slate-500: 138 155 176;
+    --c-slate-600: 168 183 202;
+    --c-slate-700: 190 203 220;
+    --c-slate-800: 214 224 236;
+    --c-slate-900: 232 240 249;
+
+    --chart-grid: #1e2938;
+    --chart-tick: #93a4bb;
+    --chart-bar: #34d399;
+    --chart-bar-alt: #2dd4bf;
+    --chart-tooltip-bg: #101b2b;
+    --chart-tooltip-border: #223247;
+    --chart-cursor: rgba(52, 211, 153, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    font-feature-settings: 'ss01' 1, 'cv11' 1;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-brand-600/20 text-heading;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-heading;
+    text-wrap: balance;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-card;
+  }
+
+  /* Slim, theme-aware scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-slate-300)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--c-slate-300));
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--c-slate-400));
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-slate-200/70 bg-card shadow-card;
+  }
+
+  .card-interactive {
+    @apply transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-slate-300/80 hover:shadow-card-hover;
+  }
+
+  .glass-bar {
+    @apply border-b border-slate-200/60 bg-card/80 backdrop-blur-xl supports-[backdrop-filter]:bg-card/70;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-heading;
+  }
+
+  .prose-civic {
+    @apply text-[15px] leading-relaxed text-ink-soft;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-heading focus:shadow-card;
+  }
+
+  .eyebrow {
+    @apply text-[11.5px] font-extrabold uppercase tracking-[0.18em] text-brand-700;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+}
+
+@layer utilities {
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(var(--c-heading) / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-heading) / 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Page + list choreography */
+  .stagger-children > * {
+    animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .stagger-children > *:nth-child(1) {
+    animation-delay: 0.02s;
+  }
+  .stagger-children > *:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .stagger-children > *:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .stagger-children > *:nth-child(4) {
+    animation-delay: 0.17s;
+  }
+  .stagger-children > *:nth-child(5) {
+    animation-delay: 0.22s;
+  }
+  .stagger-children > *:nth-child(6) {
+    animation-delay: 0.27s;
+  }
+
+  /* Soft emerald aura used behind hero cards */
+  .aura-brand::before {
+    content: '';
+    position: absolute;
+    inset: -35% -10% auto auto;
+    height: 320px;
+    width: 320px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(var(--c-brand-400) / 0.45), transparent 65%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .tap-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- Premium motion primitives ------------------------------------- */
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .headline-word {
+    display: inline-block;
+    animation: word-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: opacity, transform, filter;
+  }
+
+  .text-aurora {
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-teal-300)),
+      rgb(var(--c-brand-300)) 45%,
+      rgb(var(--c-sky-300)) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 9s linear infinite;
+  }
+
+  .hairline-x {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--c-slate-300) / 0.85),
+      transparent
+    );
+  }
+
+  .glass-chip {
+    @apply border border-white/15 bg-white/5 backdrop-blur-md;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes word-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) rotate(1.4deg);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

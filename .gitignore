@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.local
+.env.*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.log
+
+# Local Supabase Management API token used by scripts/apply-sql.mjs
+.supabase-token
+/freebuff-sites-build/
